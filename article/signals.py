@@ -14,7 +14,7 @@ def updateRating(sender,instance,created, **kwargs):
 
         article = instance.article
 
-        article.rating_total = sum(r.value for r in article.ratings.all())
+        article.rating_total = sum(arc.value for arc in article.ratings.all())
 
         article.rating_count = article.ratings.count()
         article.save()
